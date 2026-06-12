@@ -1,6 +1,10 @@
 import json
+from rich.console import Console
+from rich.table import Table
 
+console = Console()
 tasks = []
+
 
 def save_tasks():
   with open("tasks.json", "w") as file:
@@ -18,12 +22,25 @@ def add_task():
   }
   tasks.append(task)
   save_tasks()
-  print("Task added.")
+  console.print("Task added.")
 
 def view_task():
-  for task in tasks:
-    print(f"-{task["title"]} | Completed: {task["completed"]}")
+  table = Table(title="Task Tracker", title_style="bold cyan")
+  table.add_column("Number", style="white")
+  table.add_column("Title", style="cyan")
+  table.add_column("Completed", style="green")
 
+  for index, task in enumerate(tasks):
+    if task["completed"]:
+      completed_text = "[green]Yes[/green]"
+    else:
+      completed_text = "[red]Yes[/red]"
+    table.add_row(
+        str(index +1),
+        task["title"],
+        completed_text
+          )
+    console.print(table)
 
 def show_menu():
   print()
